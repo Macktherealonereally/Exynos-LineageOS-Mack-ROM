@@ -1,20 +1,44 @@
-# LineageOS 23.2 for the Galaxy S21 Exynos (SM-G991B)
+# LineageOS 24 for the Galaxy S21 Exynos (SM-G991B)
 
-Unofficial LineageOS 23.2 (Android 16) builds for the Galaxy S21 Exynos (`o1s`), with VoLTE, eSIM (OpenEUICC), 60 fps video, a WPA3 hotspot and more. SELinux enforcing, signed with my own release keys.
+Unofficial LineageOS 24 (Android 17) builds for the Galaxy S21 Exynos (`o1s`), with VoLTE, Wi-Fi calling, eSIM (OpenEUICC), 4K60 video, updates over the air, a WPA3 hotspot and more. SELinux enforcing, signed with my own release keys.
 
-Downloads are on the [Releases](../../releases) page. There are three variants; pick one (switching between them needs a clean install, i.e. Format data):
+**SM-G991B only.** It will not boot on the S21+, S21 Ultra, S21 FE, the Korean S21 (G991N) or any Snapdragon S21.
+
+Downloads are on the [Releases](../../releases) page ([newest release](../../releases/latest)). There are three variants; pick one (switching between them needs a clean install, i.e. Format data):
 
 | File | What it is |
 |---|---|
 | `…-o1s-NG.zip` | No Google apps |
 | `…-o1s-MTG.zip` | With the minimal MindTheGapps set (Play Store, Play Services) |
-| `…-o1s-AMTG.zip` | MTG plus the full Google suite: Google app ("Hey Google", Circle to Search) and Pixel apps (Phone, Messages, Contacts, Gboard, Calendar, Clock, Photos, Android System Intelligence). First release: `lineage-23.2-20261021-amtg` |
-| `recovery.tar` | LineageOS recovery for Odin (works for all variants) |
+| `…-o1s-AMTG.zip` | MTG plus the full Google suite: Google app ("Hey Google", Circle to Search) and Pixel apps (Phone, Messages, Contacts, Gboard, Calendar, Clock, Photos, Android System Intelligence) |
+| `recovery.tar` | LineageOS recovery for Odin (works for all variants), in the [2026-10-06 release](../../releases/tag/lineage-23.2-20261006) |
 | `SHA256SUMS` | Checksums |
 
-Installation, known issues and support: see the XDA thread.
+**Updating** (same variant, no wipe): Settings → System → Updater, from LineageOS 24 or from the last 23.2 build ([2026-11-19](../../releases/tag/lineage-23.2-20261119)).
+
+Installation, known issues and support: see the release notes and the [XDA thread](https://xdaforums.com/t/4804206/).
+
+The last LineageOS 23.2 (Android 16) build stays available: [2026-11-19](../../releases/tag/lineage-23.2-20261119).
 
 ## Source code
+**How to build LineageOS 24, the full manifest and the patches: [los24](https://github.com/Macktherealonereally/galaxy-s21-exynos-lineageos-fixes/tree/main/los24)**
+
+Every LineageOS 24 release has one tag for all three variants, with the same name in the source repos below.
+
+| Release | Device tree o1s | universal2100-common | Kernel | Extra |
+|---|---|---|---|---|
+| [`lineage-24.0-20261229`](../../releases/tag/lineage-24.0-20261229) | [tag](https://github.com/Macktherealonereally/android_device_samsung_o1s/tree/lineage-24.0-20261229) | [tag](https://github.com/Macktherealonereally/android_device_samsung_universal2100-common/tree/lineage-24.0-20261229) | [tag](https://github.com/Macktherealonereally/android_kernel_samsung_universal2100/tree/lineage-24.0-20261229) | [hardware/samsung](https://github.com/Macktherealonereally/android_hardware_samsung/tree/lineage-24.0-20261229), [lineage-sdk](https://github.com/Macktherealonereally/android_lineage-sdk/tree/lineage-24.0-20261229), [Settings](https://github.com/Macktherealonereally/android_packages_apps_Settings/tree/lineage-24.0-20261229), [SetupWizard](https://github.com/Macktherealonereally/android_packages_apps_SetupWizard/tree/lineage-24.0-20261229), [Aperture](https://github.com/Macktherealonereally/android_packages_apps_Aperture/tree/lineage-24.0-20261229), [vendor_mack-apps](https://github.com/Macktherealonereally/vendor_mack-apps/tree/lineage-24.0-20261229), [vendor_amtg](https://github.com/Macktherealonereally/vendor_amtg/tree/lineage-24.0-20261229) (AMTG only) |
+| [`lineage-24.0-20261222`](../../releases/tag/lineage-24.0-20261222) | [tag](https://github.com/Macktherealonereally/android_device_samsung_o1s/tree/lineage-24.0-20261222) | [tag](https://github.com/Macktherealonereally/android_device_samsung_universal2100-common/tree/lineage-24.0-20261222) | [tag](https://github.com/Macktherealonereally/android_kernel_samsung_universal2100/tree/lineage-24.0-20261222) | [hardware/samsung](https://github.com/Macktherealonereally/android_hardware_samsung/tree/lineage-24.0-20261222), [lineage-sdk](https://github.com/Macktherealonereally/android_lineage-sdk/tree/lineage-24.0-20261222), [Settings](https://github.com/Macktherealonereally/android_packages_apps_Settings/tree/lineage-24.0-20261222), [SetupWizard](https://github.com/Macktherealonereally/android_packages_apps_SetupWizard/tree/lineage-24.0-20261222), [Aperture](https://github.com/Macktherealonereally/android_packages_apps_Aperture/tree/lineage-24.0-20261222), [vendor_mack-apps](https://github.com/Macktherealonereally/vendor_mack-apps/tree/lineage-24.0-20261222), [vendor_amtg](https://github.com/Macktherealonereally/vendor_amtg/tree/lineage-24.0-20261222) (AMTG only) |
+
+Changes to the other repos (frameworks/base, Launcher3 and so on) are patches in the `los24` folder above. The device trees and the kernel are based on the [exy2100](https://github.com/exy2100) trees.
+
+- [vendor_mack-apps](https://github.com/Macktherealonereally/vendor_mack-apps): Aurora Store as a prebuilt (sha256-pinned, fetched at build time; the APK is not in git). Aurora's GPL source is attached to each release that contains it.
+- [vendor_amtg](https://github.com/Macktherealonereally/vendor_amtg): the AMTG layer (makefiles, permission lists, fetch script with pinned hashes). The Google APKs are not in the repo.
+- Every fix explained (symptom → log → cause → fix → PR): [galaxy-s21-exynos-lineageos-fixes](https://github.com/Macktherealonereally/galaxy-s21-exynos-lineageos-fixes)
+
+<details>
+<summary><b>Source code of the older LineageOS 23.2 releases</b></summary>
+
 Every release has a tag with the same name in the source repos below, pointing at exactly the commits that were built. Branches named `next-…` may move ahead of the last build.
 
 | Release | Device tree o1s | universal2100-common | Kernel | Extra |
@@ -25,6 +49,7 @@ Every release has a tag with the same name in the source repos below, pointing a
 | `lineage-23.2-20261021-amtg` (AMTG) | [tag](https://github.com/Macktherealonereally/android_device_samsung_o1s/tree/lineage-23.2-20261021-amtg) | [tag](https://github.com/Macktherealonereally/android_device_samsung_universal2100-common/tree/lineage-23.2-20261021-amtg) | same as 20261006 | frameworks/base patch, vendor_mack-apps, vendor_amtg |
 | `lineage-23.2-20261031` (NG, MTG, AMTG) | NG/MTG: [tag](https://github.com/Macktherealonereally/android_device_samsung_o1s/tree/lineage-23.2-20261031); AMTG: [tag](https://github.com/Macktherealonereally/android_device_samsung_o1s/tree/lineage-23.2-20261031-amtg) | [tag](https://github.com/Macktherealonereally/android_device_samsung_universal2100-common/tree/lineage-23.2-20261031) | [tag](https://github.com/Macktherealonereally/android_kernel_samsung_universal2100/tree/lineage-23.2-20261031) | frameworks/base patches, [Settings](https://github.com/Macktherealonereally/android_packages_apps_Settings/tree/lineage-23.2-20261031), [Aperture](https://github.com/Macktherealonereally/android_packages_apps_Aperture/tree/lineage-23.2-20261031), vendor_mack-apps, vendor_amtg (AMTG only) |
 | `lineage-23.2-20261106` (NG, MTG, AMTG) | NG/MTG: [tag](https://github.com/Macktherealonereally/android_device_samsung_o1s/tree/lineage-23.2-20261106); AMTG: [tag](https://github.com/Macktherealonereally/android_device_samsung_o1s/tree/lineage-23.2-20261106-amtg) (same commits as 20261031) | [tag](https://github.com/Macktherealonereally/android_device_samsung_universal2100-common/tree/lineage-23.2-20261106) | [tag](https://github.com/Macktherealonereally/android_kernel_samsung_universal2100/tree/lineage-23.2-20261106) | frameworks/base patches, [SetupWizard](https://github.com/Macktherealonereally/android_packages_apps_SetupWizard/tree/lineage-23.2-20261106), [Settings](https://github.com/Macktherealonereally/android_packages_apps_Settings/tree/lineage-23.2-20261106), [Aperture](https://github.com/Macktherealonereally/android_packages_apps_Aperture/tree/lineage-23.2-20261106), [vendor_mack-apps](https://github.com/Macktherealonereally/vendor_mack-apps/tree/lineage-23.2-20261106), vendor_amtg (AMTG only) |
+| `lineage-23.2-20261119` (NG, MTG, AMTG) | [tag](https://github.com/Macktherealonereally/android_device_samsung_o1s/tree/lineage-23.2-20261119) | [tag](https://github.com/Macktherealonereally/android_device_samsung_universal2100-common/tree/lineage-23.2-20261119) | – | see the [release notes](../../releases/tag/lineage-23.2-20261119) |
 
 - Device trees: forks of the exy2100 trees, [android_device_samsung_o1s](https://github.com/Macktherealonereally/android_device_samsung_o1s) and [android_device_samsung_universal2100-common](https://github.com/Macktherealonereally/android_device_samsung_universal2100-common). Working branches: o1s `next-2026-10-31` (NG/MTG) and `next-amtg-2026-10-31` (AMTG), common `next-2026-10-31`.
 - Kernel: [android_kernel_samsung_universal2100](https://github.com/Macktherealonereally/android_kernel_samsung_universal2100), branch `lineage-23.2-20261006` (releases up to 20261021) and `lineage-23.2-20261031` (adds the charging-voltage fix) and `lineage-23.2-20261106` (adds exFAT support: sdFAT also registers as `exfat`).
@@ -39,6 +64,8 @@ Every release has a tag with the same name in the source repos below, pointing a
 - [vendor_amtg](https://github.com/Macktherealonereally/vendor_amtg): the AMTG layer (makefiles, permission lists, fetch script with pinned hashes). The Google APKs are not in the repo.
 - MindTheGapps: [vendor_gapps](https://gitlab.com/MindTheGapps/vendor_gapps), branch `baklava`, commit `f8cdcff`.
 - Every fix explained (symptom → log → cause → fix → PR): [galaxy-s21-exynos-lineageos-fixes](https://github.com/Macktherealonereally/galaxy-s21-exynos-lineageos-fixes)
+
+</details>
 
 ## Credits
 @ata-kaner, @mst8981 and @Flopster101 (exy2100 trees and kernel), ExtremeXT and everyone on Exynos AOSP, krazey (open-source IMS stack), PeterCxy and septs (OpenEUICC), the MindTheGapps team.
